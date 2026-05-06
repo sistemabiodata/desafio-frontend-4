@@ -1,0 +1,13 @@
+image: alpine/git
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Mirror to GitHub
+          script:
+            - git clone --mirror https://x-token-auth:${GITHUB_TOKEN}@github.com/sistemabiodata/desafio-frontend-4.git github-mirror
+            - cd github-mirror
+            - git remote add bitbucket https://SEU_BITBUCKET_REPO.git
+            - git fetch bitbucket
+            - git push --mirror
